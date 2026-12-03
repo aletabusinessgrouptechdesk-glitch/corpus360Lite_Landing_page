@@ -1,0 +1,29 @@
+# Corpus360Lite — SPA routing for React Router on Apache/cPanel
+# Rewrite every request that is NOT a real file or directory to index.html
+# so routes like /pricing resolve on reload instead of returning a 404.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Serve existing files and directories directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Everything else -> index.html (SPA entry)
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Fallback for hosts that return a custom 404
+ErrorDocument 404 /index.html
+
+# Long-cache fingerprinted assets, no-cache the HTML entry
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2?|ttf|otf|svg|png|jpg|jpeg|gif|webp|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

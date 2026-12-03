@@ -1,0 +1,178 @@
+/* ============================================================
+   "Run Your Business Anywhere" — clean static two-column
+   Left: info + feature cards · Right: single static image
+   ============================================================ */
+
+.ra-grid {
+  display: grid;
+  grid-template-columns: 0.86fr 1.3fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* ---------- Left column ---------- */
+.ra-left .eyebrow {
+  margin-bottom: 18px;
+}
+.ra-sub {
+  margin-top: 8px;
+  max-width: 480px;
+  font-size: var(--aircst-fs-h3);
+  color: var(--aircst-text-muted);
+}
+.ra-features {
+  margin-top: 30px;
+  display: grid;
+  gap: 14px;
+}
+.ra-feature {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--aircst-radius-md);
+  background: var(--aircst-surface);
+  border: 1px solid var(--aircst-border);
+  box-shadow: var(--aircst-shadow-card);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.ra-feature:hover {
+  border-color: var(--aircst-primary);
+  box-shadow: var(--aircst-shadow-hover);
+}
+.ra-feature__ic {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--aircst-radius-md);
+  display: grid;
+  place-items: center;
+  background: var(--aircst-primary);
+  color: var(--aircst-surface);
+  box-shadow: var(--aircst-shadow-card);
+}
+.ra-feature__t {
+  font-size: var(--aircst-fs-body);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--aircst-text);
+}
+
+/* ---------- Right column — single static image ---------- */
+.ra-right {
+  display: flex;
+  justify-content: center;
+}
+.ra-figure {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  margin: 0;
+  padding: 12px;
+  border-radius: var(--aircst-radius-md);
+  background: var(--aircst-surface);
+  border: 1px solid var(--aircst-border);
+  box-shadow: var(--aircst-shadow-card);
+}
+/* Decorative depth glow removed for the clean AIRCST surface look */
+.ra-figure__glow {
+  display: none;
+}
+.ra-figure__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+/* ---------- Fallback preview (until the photo is added) ---------- */
+.ra-figure__ph {
+  border-radius: var(--aircst-radius-md);
+  background: var(--aircst-bg);
+  padding: 22px;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ra-ph__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+.ra-ph__top b {
+  color: var(--sky-deep);
+}
+.ra-ph__logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--grad-brand);
+  box-shadow: var(--shadow-brand);
+}
+.ra-ph__chart {
+  flex: 1;
+  min-height: 0;
+  background: var(--aircst-surface);
+  border: 1px solid var(--aircst-border);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+}
+.ra-ph__chart svg {
+  width: 100%;
+  height: 100%;
+}
+.ra-ph__kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.ra-ph__kpi {
+  background: var(--aircst-surface);
+  border: 1px solid var(--aircst-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow-sm);
+}
+.ra-ph__kpi .k {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted-soft);
+}
+.ra-ph__kpi .v {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-top: 1px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 992px) {
+  .ra-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .ra-sub {
+    max-width: none;
+  }
+  .ra-figure {
+    max-width: 620px;
+  }
+}
+@media (max-width: 560px) {
+  .ra-feature {
+    padding: 14px;
+    gap: 13px;
+  }
+  .ra-feature__ic {
+    width: 42px;
+    height: 42px;
+  }
+}

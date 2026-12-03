@@ -1,0 +1,128 @@
+/* ============================================================
+   Hero mockup stage — hover-lift + dynamic sky-blue glow
+   Premium glassmorphism tray for the Corpus360 Lite collage.
+   ============================================================ */
+
+.hero-stage {
+  --glow-x: 50%;
+  --glow-y: 38%;
+
+  position: relative;
+  padding: 24px 24px 26px;
+  border-radius: 34px;
+
+  /* frosted glass tray */
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(224, 244, 255, 0.28) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(9px) saturate(115%);
+  -webkit-backdrop-filter: blur(9px) saturate(115%);
+
+  /* resting shadow — soft and grounded */
+  box-shadow: 0 22px 48px rgba(3, 105, 161, 0.1),
+    0 4px 12px rgba(3, 105, 161, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(0);
+  will-change: transform;
+}
+
+/* ---- The hover-lift + premium floating glow ---- */
+.hero-stage:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 48px 90px rgba(3, 105, 161, 0.24),
+    /* depth */ 0 20px 44px rgba(3, 105, 161, 0.16),
+    /* sky-blue ambient glow */ 0 0 72px rgba(72, 202, 228, 0.4),
+    0 0 28px rgba(0, 119, 182, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* ---- Cursor-reactive ambient glow (behind the devices) ---- */
+.hero-stage__glow {
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.5;
+  filter: blur(16px);
+  background: radial-gradient(
+    440px 340px at var(--glow-x) var(--glow-y),
+    rgba(72, 202, 228, 0.5) 0%,
+    rgba(0, 119, 182, 0.18) 42%,
+    transparent 72%
+  );
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-stage:hover .hero-stage__glow {
+  opacity: 0.95;
+}
+
+/* ---- Devices layer — kept crisp above the glow ---- */
+.hero-stage__inner {
+  position: relative;
+  z-index: 1;
+  transform: translateZ(0); /* promote to its own layer for clean compositing */
+}
+
+/* ---- Polished glass reflection sheen (sweeps in on hover) ---- */
+.hero-stage__sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-18%);
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.22) 47%,
+    rgba(255, 255, 255, 0.05) 54%,
+    transparent 64%
+  );
+  transition: opacity 0.5s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-stage:hover .hero-stage__sheen {
+  opacity: 1;
+  transform: translateX(16%);
+}
+
+/* The collage already centers itself; just let it breathe in the tray */
+.hero-stage .collage {
+  max-width: 100%;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 992px) {
+  .hero-stage {
+    padding: 20px 20px 22px;
+    border-radius: 30px;
+  }
+}
+@media (max-width: 480px) {
+  .hero-stage {
+    padding: 14px 14px 16px;
+    border-radius: 24px;
+  }
+  /* trim the lift on small screens so it never feels jumpy */
+  .hero-stage:hover {
+    transform: translateY(-8px);
+  }
+}
+
+/* Honour reduced-motion: keep the glow, drop the movement */
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage,
+  .hero-stage:hover {
+    transform: none;
+  }
+  .hero-stage__sheen {
+    display: none;
+  }
+}

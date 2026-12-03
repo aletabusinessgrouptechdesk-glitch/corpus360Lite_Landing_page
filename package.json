@@ -1,0 +1,22 @@
+{
+  "name": "corpus360-lite-landing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "High-converting SaaS landing page for Corpus360 Lite — enterprise POS, Inventory & Thermal Barcode Printing software.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.2"
+  }
+}

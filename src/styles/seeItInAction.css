@@ -1,0 +1,320 @@
+/* ============================================================
+   "See it in action" — vertical sidebar tabs + content card
+   ============================================================ */
+
+.via-grid {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+/* ---------- Left: vertical tab sidebar ---------- */
+.via-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.via-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: var(--aircst-radius-md);
+  border: 1px solid var(--aircst-border);
+  background: var(--aircst-surface);
+  cursor: pointer;
+  transition: background 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease,
+    transform 0.26s ease;
+}
+.via-tab:hover {
+  background: var(--aircst-surface);
+  border-color: var(--aircst-primary);
+}
+.via-tab.active {
+  background: var(--aircst-surface);
+  border-color: var(--aircst-primary);
+  box-shadow: var(--aircst-shadow-card);
+}
+.via-tab__accent {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--grad-brand);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.28s ease;
+}
+.via-tab.active .via-tab__accent {
+  transform: scaleY(1);
+}
+.via-tab__ic {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--ice);
+  color: var(--sky-deep);
+  border: 1px solid var(--line);
+  transition: all 0.26s ease;
+}
+.via-tab.active .via-tab__ic {
+  background: var(--grad-brand);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: var(--shadow-brand);
+}
+.via-tab__label {
+  flex: 1;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--navy-700);
+  transition: color 0.22s ease;
+}
+.via-tab.active .via-tab__label {
+  color: var(--sky-deep);
+}
+.via-tab__chev {
+  color: var(--muted-soft);
+  transform: rotate(-90deg);
+  opacity: 0;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.via-tab.active .via-tab__chev {
+  opacity: 1;
+  color: var(--sky-deep);
+}
+
+/* Auto-play countdown bar on the active tab */
+.via-tab__progress {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 6px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+.via-tab__progress-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: var(--grad-brand);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation-name: viaProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes viaProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Right: content card ---------- */
+.via-content {
+  min-width: 0;
+}
+.via-card {
+  position: relative;
+  border-radius: var(--aircst-radius-md);
+  padding: 24px;
+  background: var(--aircst-surface);
+  border: 1px solid var(--aircst-border);
+  box-shadow: var(--aircst-shadow-card);
+  animation: viaIn 0.4s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+@keyframes viaIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.via-card__title {
+  font-size: var(--aircst-fs-h2);
+  color: var(--aircst-text);
+}
+.via-card__points {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.via-card__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--navy-700);
+  line-height: 1.5;
+}
+.via-point__ic {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+  background: var(--grad-brand);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Media window ---------- */
+.via-media {
+  margin-top: 16px;
+  border-radius: var(--aircst-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--aircst-border);
+  box-shadow: var(--aircst-shadow-card);
+}
+.via-media__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--aircst-bg);
+  border-bottom: 1px solid var(--aircst-border);
+}
+.via-media__dots {
+  display: flex;
+  gap: 6px;
+}
+.via-media__dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.via-media__dots i:nth-child(1) {
+  background: #ff6b6b;
+}
+.via-media__dots i:nth-child(2) {
+  background: #ffd166;
+}
+.via-media__dots i:nth-child(3) {
+  background: #27c08a;
+}
+.via-media__url {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--sky-deep);
+}
+.via-media__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--aircst-bg);
+}
+.via-media__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* Empty placeholder slot */
+.via-media__ph {
+  position: absolute;
+  inset: 16px;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 20px;
+  background: radial-gradient(120% 100% at 50% 0%, rgba(224, 244, 255, 0.5), transparent 60%);
+}
+.via-media__ic {
+  width: 60px;
+  height: 60px;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--grad-brand);
+  box-shadow: var(--shadow-brand);
+}
+.via-media__ph b {
+  font-size: 1.05rem;
+  color: var(--navy);
+}
+.via-media__ph p {
+  font-size: 0.84rem;
+  color: var(--muted-soft);
+  margin-top: -4px;
+}
+.via-media__ph code {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--sky-deep);
+  background: var(--ice);
+  border: 1px solid var(--line);
+  padding: 4px 9px;
+  border-radius: 7px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .via-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  /* sidebar becomes a horizontal scroll strip above the card */
+  .via-tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .via-tab {
+    flex-shrink: 0;
+  }
+  .via-tab__accent {
+    left: 14px;
+    right: 14px;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    height: 3px;
+    transform: scaleX(0);
+  }
+  .via-tab.active .via-tab__accent {
+    transform: scaleX(1);
+  }
+  .via-tab__chev {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .via-card {
+    padding: 20px 18px 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .via-card {
+    animation: none;
+  }
+}

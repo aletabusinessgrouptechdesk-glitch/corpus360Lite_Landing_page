@@ -1,0 +1,110 @@
+/* ============================================================
+   Pricing Section (landing) — promo banner + local tweaks
+   Reuses .guarantee / .billing-toggle / .pricing-grid / .price-card
+   / .compare-trigger / modal styles from index.css
+   ============================================================ */
+
+/* Bottom promotional banner */
+.promo-banner {
+  position: relative;
+  overflow: hidden;
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 24px 32px;
+  border-radius: var(--aircst-radius-md);
+  color: var(--aircst-surface);
+  background: var(--aircst-primary);
+  box-shadow: var(--aircst-shadow-card);
+}
+.promo-banner__glow {
+  display: none;
+}
+.promo-banner__left {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.promo-banner__badge {
+  flex-shrink: 0;
+  font-size: var(--aircst-fs-h3);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--aircst-text);
+  background: var(--aircst-accent);
+  padding: 10px 16px;
+  border-radius: var(--aircst-radius-md);
+  box-shadow: var(--aircst-shadow-card);
+}
+.promo-banner__copy h3 {
+  font-size: var(--aircst-fs-h2);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--aircst-surface);
+}
+.promo-banner__copy p {
+  margin-top: 4px;
+  font-size: var(--aircst-fs-body);
+  max-width: 440px;
+  color: rgba(255, 255, 255, 0.9);
+}
+.promo-banner__cta {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: var(--aircst-fs-h3);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--aircst-primary-text);
+  background: var(--aircst-surface);
+  padding: 10px 24px;
+  border-radius: var(--aircst-radius-sm);
+  box-shadow: var(--aircst-shadow-card);
+  transition: box-shadow 0.24s ease, gap 0.24s ease;
+}
+.promo-banner__cta:hover {
+  gap: 11px;
+  box-shadow: var(--aircst-shadow-hover);
+}
+.promo-banner__cta:focus-visible {
+  outline: 2px solid var(--aircst-surface);
+  outline-offset: 2px;
+}
+
+/* Compare trigger gets a touch more breathing room above the banner */
+#pricing .compare-trigger {
+  margin-top: 36px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .promo-banner {
+    padding: 26px 24px;
+    justify-content: center;
+    text-align: center;
+  }
+  .promo-banner__left {
+    justify-content: center;
+  }
+  .promo-banner__cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 480px) {
+  .promo-banner__copy h3 {
+    font-size: 1.16rem;
+  }
+}

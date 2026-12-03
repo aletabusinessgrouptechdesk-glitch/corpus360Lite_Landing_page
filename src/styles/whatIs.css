@@ -1,0 +1,152 @@
+/* ============================================================
+   "What is Corpus360 Lite" — three-column solutions section
+   ============================================================ */
+
+.wi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.wi-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--aircst-surface);
+  border: 1px solid var(--aircst-border);
+  border-radius: var(--aircst-radius-md);
+  overflow: hidden;
+  box-shadow: var(--aircst-shadow-card);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.32s ease;
+}
+.wi-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--line);
+}
+
+/* Media */
+.wi-card__media {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background: var(--ice);
+}
+.wi-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Simple hover effect: image zooms + a soft sky-blue wash fades in */
+.wi-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 52%,
+    color-mix(in srgb, var(--aircst-primary) 24%, transparent)
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.wi-card:hover .wi-card__media img {
+  transform: scale(1.06);
+}
+.wi-card:hover .wi-card__media::after {
+  opacity: 1;
+}
+
+/* Themed fallback (until a photo is added) */
+.wi-ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.wi-ph::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 85% 15%, rgba(255, 255, 255, 0.45), transparent 55%);
+}
+.wi-ph--owner,
+.wi-ph--counter,
+.wi-ph--accountant {
+  background: linear-gradient(
+    135deg,
+    var(--aircst-bg) 0%,
+    color-mix(in srgb, var(--aircst-primary) 28%, white) 100%
+  );
+}
+.wi-ph__ring {
+  position: relative;
+  z-index: 1;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--aircst-primary);
+  background: var(--aircst-surface);
+  box-shadow: var(--aircst-shadow-card);
+}
+
+/* Body */
+.wi-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 24px 24px 26px;
+}
+.wi-card__body h3 {
+  font-size: var(--aircst-fs-h2);
+  color: var(--aircst-text);
+}
+.wi-card__body p {
+  flex: 1;
+  font-size: var(--aircst-fs-body);
+  color: var(--aircst-text-muted);
+  line-height: 1.6;
+}
+.wi-card__cta {
+  align-self: flex-start;
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--aircst-fs-body);
+  font-weight: 700;
+  color: var(--aircst-primary-text);
+  transition: gap 0.22s ease, color 0.22s ease;
+}
+.wi-card__cta svg {
+  transition: transform 0.22s ease;
+}
+.wi-card:hover .wi-card__cta {
+  gap: 12px;
+  color: var(--sky-deep-600);
+}
+.wi-card:hover .wi-card__cta svg {
+  transform: translateX(3px);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .wi-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+}
+@media (max-width: 600px) {
+  .wi-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
