@@ -2,10 +2,10 @@ import Icon from './Icon.jsx';
 import HeroWorkstation from './HeroWorkstation.jsx';
 
 const valueProps = [
-  'Bulk barcode generation — thousands of labels in one click',
-  'Exact-size thermal printer scaling that fixes the A4 bug',
-  '1-up to 4-up grid impositions for perfect label sheets',
-  'GST invoicing, live inventory & daily reports built in',
+  'As easy as a smartphone — scan a product and bill in seconds',
+  'AI-assisted stock and profit insights that help you grow',
+  'Track staff attendance and monitor every counter',
+  'Check sales, stock and reports remotely from anywhere',
 ];
 
 export default function Hero() {
@@ -28,18 +28,18 @@ export default function Hero() {
                 <Icon name="star" size={14} />
                 <Icon name="star" size={14} />
               </span>
-              Trusted by growing businesses
+              Made in London. Built for Quality and Growth
             </span>
 
             <h1 className="hero__title">
-              Best <span className="text-gradient">POS, Inventory &amp;</span> Thermal
-              Barcode Software
+              Bill Faster. <span className="text-gradient">Stock Smarter.</span> Grow
+              Bigger.
             </h1>
 
             <p className="hero__lead">
-              Corpus360 Lite powers your counter with lightning-fast GST billing,
-              real-time stock control, and pixel-perfect thermal labels — all in one
-              beautifully simple platform.
+              One simple billing software that handles billing, stock, staff and
+              warehouses in one place — built for shop owners and small-to-medium
+              businesses, with built-in GST billing.
             </p>
 
             <ul className="value-list">
