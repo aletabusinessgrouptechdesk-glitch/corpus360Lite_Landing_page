@@ -6,6 +6,11 @@ on:
       - main
   workflow_dispatch:
 
+# Only one deploy runs at a time so pushes never race on the same FTP target.
+concurrency:
+  group: deploy-cpanel-production
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -34,3 +39,10 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           local-dir: ./dist/
+          # Secure explicit FTP over TLS on the standard control port.
+          # If GoDaddy reports a TLS/certificate error, change ftps to ftp.
+          protocol: ftps
+          port: 21
+          # GoDaddy FTP is slow with many small files; raise from the 30s default.
+          timeout: 60000
+
